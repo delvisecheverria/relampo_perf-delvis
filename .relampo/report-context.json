@@ -1,0 +1,28 @@
+{
+  "repository": "delvisecheverria/relampo_perf-delvis",
+  "run_id": 0,
+  "attempt": 0,
+  "nodes": 2,
+  "vus": 10,
+  "scenario": "scenarios/Flujo de compras testingyes.yaml",
+  "scenario_sha256": "82d6e5630e52a191cac2b2dd375aba381bd5e671489539bafddbc8817200baff",
+  "source_sha": "",
+  "version": "develop-2026.12.09.3",
+  "language": "es",
+  "timezone": "America/New_York",
+  "duration": "",
+  "formats": {
+    "html": "report.html",
+    "json": "report.json"
+  },
+  "license": {
+    "license_activation_id": "act_65bf054c78434b26",
+    "license_authorized_duration": "unlimited",
+    "license_authorized_nodes": "unlimited",
+    "license_authorized_vus": "10000",
+    "license_id": "lic_6959d0e65b8dafa4",
+    "license_offline_until": "2026-12-18T16:25:12Z",
+    "license_org_id": "org_fe29bd952dc11352",
+    "license_tier": "scale-10k"
+  }
+}

@@ -112,13 +112,13 @@ jobs:
                     return 1
                   fi
                   expected="$(awk -v name="${archive_url##*/}" '$2 == name || $2 == "*" name {print $1}' "$verify_dir/checksums.txt")"
-                  if command -v sha256sum >/dev/null 2>&1; then actual="$(sha256sum "$archive_path" | cut -d ' ' -f 1)"
-                  else actual="$(shasum -a 256 "$archive_path" | cut -d ' ' -f 1)"; fi
+                  if command -v sha256sum >/dev/null 2>&1; then actual="$(sha256sum < "$archive_path" | cut -d ' ' -f 1)"
+                  else actual="$(shasum -a 256 < "$archive_path" | cut -d ' ' -f 1)"; fi
                   rm -rf "$verify_dir"
                   [ -n "$expected" ] && [ "$actual" = "$expected" ] || { echo "Error: release archive checksum mismatch." >&2; return 1; }
                 }
                 mkdir -p "$HOME/.local/bin"
-                SCENARIO_PATH='scenarios/Flujo de compras testingyes.yaml'
+                SCENARIO_PATH='scenarios/my_script.correlated (2).yaml'
                 WORKER_OVERRIDE="$(dirname "$SCENARIO_PATH")/relampo-worker"
                 if [ -f "$WORKER_OVERRIDE" ]; then
                   (cd "$(dirname "$WORKER_OVERRIDE")" && sha256sum -c relampo-worker.sha256)
@@ -139,7 +139,7 @@ jobs:
                 PULSE_PPROF: ${{ vars.PULSE_PPROF || '0' }}
                 PULSE_GOROUTINES: ${{ vars.PULSE_GOROUTINES || '0' }}
                 TZ: 'America/New_York'
-                RELAMPO_RUN_AUTHORIZATION: 'eyJhbGciOiJQUzI1NiIsImtpZCI6InJlbGFtcG8tZGV2LWxpY2Vuc2luZy0yMDI2LTExIiwidHlwIjoiSldUIn0.eyJ0eXAiOiJyZWxhbXBvX3J1bl9hdXRob3JpemF0aW9uIiwicnVuX2lkIjoicnVuXzdhM2VhNzRjY2JhNTU4OGIiLCJvcmdfaWQiOiJvcmdfZmUyOWJkOTUyZGMxMTM1MiIsImFjdGl2YXRpb25faWQiOiJhY3RfNjViZjA1NGM3ODQzNGIyNiIsInNjZW5hcmlvX3NoYTI1NiI6IjgyZDZlNTYzMGU1MmExOTFjYWMyYjJkZDM3NWFiYTM4MWJkNWU2NzE0ODk1MzliYWZkZGJjODgxNzIwMGJhZmYiLCJncmFudGVkX3Z1cyI6MTAsImdyYW50ZWRfZHVyYXRpb25fc2Vjb25kcyI6MTIwLCJncmFudGVkX25vZGVzIjoyLCJleHAiOjE3OTcwMDk5MzcsImtpZCI6InJlbGFtcG8tZGV2LWxpY2Vuc2luZy0yMDI2LTExIn0.FE2uFX3bdwWSLeGBGKBVLKdY7viReluOIUvNZXod_avIl_YMoLnAmK7aar7NUX3192PfanXCtEaN4XrN9gcby9zf-Nk7-AcWRoB0B1Hm7R9KN-4ic3JnpBVwzfQoaT0p83jsOZ182-Qs0ujfboJrtnTYk0TStxuGeZm6DOrASEtOoqgfqhpslloFXquQejLUb2_XoakvIBQS3m-9xaU07DujymGUX_JFfriytnsZCRXtNUuqc9w9v7Rt-vrzsJR6-2oK3cUrrrtkmN27EQZh2EPiiGy5KZDHttC10lJlJqJ_PLE8xWOdan-O4BMpodWFmrHGh1Ur_RQy_nmrzpEorA'
+                RELAMPO_RUN_AUTHORIZATION: 'eyJhbGciOiJQUzI1NiIsImtpZCI6InJlbGFtcG8tZGV2LWxpY2Vuc2luZy0yMDI2LTExIiwidHlwIjoiSldUIn0.eyJ0eXAiOiJyZWxhbXBvX3J1bl9hdXRob3JpemF0aW9uIiwicnVuX2lkIjoicnVuX2NkMjcxMmZiYThkNDc0N2UiLCJvcmdfaWQiOiJvcmdfM2I5ZWU5YTIyZjRjN2ExYiIsImFjdGl2YXRpb25faWQiOiJhY3RfOGFkNDc5YjdlZDJmOTFjZSIsInNjZW5hcmlvX3NoYTI1NiI6IjUyOGJjYzNkMjgwY2UwY2E2NjcxNTlmNjM2YmNhMjIyMGM0MzUyODRhNTg2YmU3OTcyMjM2ZTE4ZDY2YjY3NjYiLCJncmFudGVkX3Z1cyI6MTAwLCJncmFudGVkX2R1cmF0aW9uX3NlY29uZHMiOjYwLCJncmFudGVkX25vZGVzIjoyLCJleHAiOjE3OTcxMTQzOTIsImtpZCI6InJlbGFtcG8tZGV2LWxpY2Vuc2luZy0yMDI2LTExIn0.YmtCRQBQqByGiIwS-SbGowDjoEbjnq3Z_3lj19Zg7Vca1sbbXI4CWd6a8FYpGOqWoDhi65zN4tIfPrkleXgjK9c4728vmiswjmKznYwOBLtFF4ff3RDGP4wrlx68_xY_HGu9txTMDt1SX2LtmTeGONgtilTDcf3ZTpZs1JI9wJfPpu7vwlkjBIoFPPUa4_KQ2JVALx8Nuhp2CkuPmpWtIulygoo1ZSvh4SoC0XRqjdPecEPPDgqOtFDZHEwmNDMM94vVzMW03IMdBRa0COjq9ncvHZSc7R_CDdIjx8dM5uoCYKJgiRa_k3XSGXfHrP6tsqODIYMyhB8ZRK3O8Hx0UQ'
                 RELAMPO_WORKER_LOG_MODE: table
                 RELAMPO_WORKER_SNAPSHOT_SECONDS: '0'
                 RELAMPO_WORKER_PROGRESS_SECONDS: '1'
@@ -291,7 +291,7 @@ jobs:
                 STUDIO_LIVE_PID=$!
                 trap 'touch "$RUNNER_TEMP/relampo-studio-stop-$RELAMPO_STUDIO_JOB"; wait "$STUDIO_LIVE_PID" || true; cat "$RUNNER_TEMP/relampo-studio-live.log"' EXIT
                 echo "Starting node $RELAMPO_NODE of 2"
-                SCENARIO_PATH='scenarios/Flujo de compras testingyes.yaml'
+                SCENARIO_PATH='scenarios/my_script.correlated (2).yaml'
                 SCENARIO_DIR="$(dirname "$SCENARIO_PATH")"
                 SCENARIO_FILE="$(basename "$SCENARIO_PATH")"
                 VUS_ARGS=()

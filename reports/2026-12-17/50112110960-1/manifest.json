@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "execution": {
+    "repository": "delvisecheverria/relampo_perf-delvis",
+    "run_id": 50112110960,
+    "attempt": 1,
+    "nodes": 2,
+    "vus": 100,
+    "scenario": "scenarios/testingyesAug.correlated.yaml",
+    "scenario_sha256": "f7c4d46d81c375e489f45bcc636a9a604e2c3d75d9765ef64950752495ab8349",
+    "source_sha": "445c6113a953806a88f073a01a34a5fbfeea563a",
+    "version": "develop-2026.12.16.2",
+    "language": "en",
+    "timezone": "America/New_York",
+    "duration": "",
+    "formats": {
+      "html": "report.html",
+      "json": "report.json"
+    },
+    "license": {
+      "license_activation_id": "act_6c27646cfa312abe",
+      "license_authorized_duration": "unlimited",
+      "license_authorized_nodes": "unlimited",
+      "license_authorized_vus": "10000",
+      "license_id": "lic_50e402d9ef657d54",
+      "license_offline_until": "2026-12-24T17:17:48Z",
+      "license_org_id": "org_3b9ee9a22f4c7a1b",
+      "license_tier": "scale-10k"
+    }
+  },
+  "generation": "completed",
+  "publication": "completed",
+  "outcome": {
+    "status": "completed",
+    "partial": false,
+    "requests": 1454,
+    "failures": 711,
+    "received_nodes": [
+      "node-1",
+      "node-2"
+    ],
+    "missing_nodes": null
+  },
+  "reports": [
+    {
+      "name": "report.json",
+      "bytes": 365091,
+      "sha256": "64234f0c394f65c6b969b8c5a8a78a3462a41beaca923fe4576a9c6041a35577",
+      "compression": "gzip",
+      "assets": [
+        {
+          "name": "report.json.gz",
+          "bytes": 45734,
+          "sha256": "51b1d54dbab31e7dd1253a25d5c662af620d71990952dd8ce455cfb0dad33b5c",
+          "url": "https://github.com/delvisecheverria/relampo_perf-delvis/releases/download/relampo-report-50112110960-1/report.json.gz"
+        }
+      ]
+    },
+    {
+      "name": "report.html",
+      "bytes": 380203,
+      "sha256": "f6b71c913bcaca119ef7a1e014b89b71cfb44fd9b2ebe37900ffd6e171391dd4",
+      "compression": "gzip",
+      "assets": [
+        {
+          "name": "report.html.gz",
+          "bytes": 90633,
+          "sha256": "455026ed3e5248a92d41ebbd83998ae0137f1683244d39003bd88bb98ae3fa52",
+          "url": "https://github.com/delvisecheverria/relampo_perf-delvis/releases/download/relampo-report-50112110960-1/report.html.gz"
+        }
+      ]
+    }
+  ],
+  "release": "https://github.com/delvisecheverria/relampo_perf-delvis/releases/tag/relampo-report-50112110960-1",
+  "index": "https://github.com/delvisecheverria/relampo_perf-delvis/tree/main/reports/2026-12-17/50112110960-1"
+}

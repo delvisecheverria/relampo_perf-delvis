@@ -118,7 +118,7 @@ jobs:
                   [ -n "$expected" ] && [ "$actual" = "$expected" ] || { echo "Error: release archive checksum mismatch." >&2; return 1; }
                 }
                 mkdir -p "$HOME/.local/bin"
-                SCENARIO_PATH='scenarios/my_script.correlated (2).yaml'
+                SCENARIO_PATH='scenarios/testingyesAug.correlated.yaml'
                 WORKER_OVERRIDE="$(dirname "$SCENARIO_PATH")/relampo-worker"
                 if [ -f "$WORKER_OVERRIDE" ]; then
                   (cd "$(dirname "$WORKER_OVERRIDE")" && sha256sum -c relampo-worker.sha256)
@@ -139,7 +139,7 @@ jobs:
                 PULSE_PPROF: ${{ vars.PULSE_PPROF || '0' }}
                 PULSE_GOROUTINES: ${{ vars.PULSE_GOROUTINES || '0' }}
                 TZ: 'America/New_York'
-                RELAMPO_RUN_AUTHORIZATION: 'eyJhbGciOiJQUzI1NiIsImtpZCI6InJlbGFtcG8tZGV2LWxpY2Vuc2luZy0yMDI2LTExIiwidHlwIjoiSldUIn0.eyJ0eXAiOiJyZWxhbXBvX3J1bl9hdXRob3JpemF0aW9uIiwicnVuX2lkIjoicnVuX2NkMjcxMmZiYThkNDc0N2UiLCJvcmdfaWQiOiJvcmdfM2I5ZWU5YTIyZjRjN2ExYiIsImFjdGl2YXRpb25faWQiOiJhY3RfOGFkNDc5YjdlZDJmOTFjZSIsInNjZW5hcmlvX3NoYTI1NiI6IjUyOGJjYzNkMjgwY2UwY2E2NjcxNTlmNjM2YmNhMjIyMGM0MzUyODRhNTg2YmU3OTcyMjM2ZTE4ZDY2YjY3NjYiLCJncmFudGVkX3Z1cyI6MTAwLCJncmFudGVkX2R1cmF0aW9uX3NlY29uZHMiOjYwLCJncmFudGVkX25vZGVzIjoyLCJleHAiOjE3OTcxMTQzOTIsImtpZCI6InJlbGFtcG8tZGV2LWxpY2Vuc2luZy0yMDI2LTExIn0.YmtCRQBQqByGiIwS-SbGowDjoEbjnq3Z_3lj19Zg7Vca1sbbXI4CWd6a8FYpGOqWoDhi65zN4tIfPrkleXgjK9c4728vmiswjmKznYwOBLtFF4ff3RDGP4wrlx68_xY_HGu9txTMDt1SX2LtmTeGONgtilTDcf3ZTpZs1JI9wJfPpu7vwlkjBIoFPPUa4_KQ2JVALx8Nuhp2CkuPmpWtIulygoo1ZSvh4SoC0XRqjdPecEPPDgqOtFDZHEwmNDMM94vVzMW03IMdBRa0COjq9ncvHZSc7R_CDdIjx8dM5uoCYKJgiRa_k3XSGXfHrP6tsqODIYMyhB8ZRK3O8Hx0UQ'
+                RELAMPO_RUN_AUTHORIZATION: 'eyJhbGciOiJQUzI1NiIsImtpZCI6InJlbGFtcG8tZGV2LWxpY2Vuc2luZy0yMDI2LTExIiwidHlwIjoiSldUIn0.eyJ0eXAiOiJyZWxhbXBvX3J1bl9hdXRob3JpemF0aW9uIiwicnVuX2lkIjoicnVuX2FiZDZlZDZlNmM5MDBhYjIiLCJvcmdfaWQiOiJvcmdfM2I5ZWU5YTIyZjRjN2ExYiIsImFjdGl2YXRpb25faWQiOiJhY3RfNmMyNzY0NmNmYTMxMmFiZSIsInNjZW5hcmlvX3NoYTI1NiI6ImY3YzRkNDZkODFjMzc1ZTQ4OWY0NWJjYzYzNmE5YTYwNGUyYzNkNzVkOTc2NWVmNjQ5NTA3NTI0OTVhYjgzNDkiLCJncmFudGVkX3Z1cyI6MTAwLCJncmFudGVkX2R1cmF0aW9uX3NlY29uZHMiOjYwLCJncmFudGVkX25vZGVzIjoyLCJleHAiOjE3OTc1MzE1MjksImtpZCI6InJlbGFtcG8tZGV2LWxpY2Vuc2luZy0yMDI2LTExIn0.UlZ86gdqbFq5jdbcrPwoc8xgtXWekA9egxs5mp9OWmsHBGq86cdoh59EjTJJsPgVRrw5XwfdKmYVSdMYAXBpHbZX1QTvXQxJffVnifd1-LcEaTnU7oqYxZlpmYf2KnPXKaXb-wPV2uU382PfNrjVjuv-KwmJCVy6HGu8XPvVcrMtEP4BKWszvFKlH-vlfhZ4hXKBKyrLeDuaI2JJcE2bUyUuoY0n5VJUWxX5auucTpoUv0GP92zF4arOvkqRgMLIGGSrpntppixPJ-Vk-0Md8mBxOlxhN6iRONR2vo7waU6PTElel546U4KjiZvBJKiOFo6wtQAnrSYHrltkhpoOKA'
                 RELAMPO_WORKER_LOG_MODE: table
                 RELAMPO_WORKER_SNAPSHOT_SECONDS: '0'
                 RELAMPO_WORKER_PROGRESS_SECONDS: '1'
@@ -291,7 +291,7 @@ jobs:
                 STUDIO_LIVE_PID=$!
                 trap 'touch "$RUNNER_TEMP/relampo-studio-stop-$RELAMPO_STUDIO_JOB"; wait "$STUDIO_LIVE_PID" || true; cat "$RUNNER_TEMP/relampo-studio-live.log"' EXIT
                 echo "Starting node $RELAMPO_NODE of 2"
-                SCENARIO_PATH='scenarios/my_script.correlated (2).yaml'
+                SCENARIO_PATH='scenarios/testingyesAug.correlated.yaml'
                 SCENARIO_DIR="$(dirname "$SCENARIO_PATH")"
                 SCENARIO_FILE="$(basename "$SCENARIO_PATH")"
                 VUS_ARGS=()
